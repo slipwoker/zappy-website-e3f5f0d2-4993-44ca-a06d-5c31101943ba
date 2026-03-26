@@ -1,0 +1,1572 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="index, follow">
+    <title>מי נוחת בישראל? בדוק סיכויי הגעה — SkyPulse IL</title>
+    <meta name="description" content="גלה את הסיכוי לטוס מחו״ל לישראל לפי מדינת מוצא. נתוני נחיתות עדכניים, מצב הטיסות הנכנסות ומידע חיוני לכל מי שמצפה לנוסעים מחו״ל.">
+    <meta name="keywords" content="סיכוי לטוס מחו״ל לישראל, טיסות נכנסות לישראל, נחיתות בנתב״ג, מצב טיסות נכנסות, נחיתות והמראות בישראל מצב מלחמה">
+    
+    <!-- Favicons -->
+    <link rel="icon" type="image/x-icon" href="/assets/favicon.ico">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48x48.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192x192.png">
+    <link rel="icon" type="image/png" sizes="512x512" href="/assets/favicon-512x512.png">
+    <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+    <!-- Zappy Analytics -->
+<script>
+(function() {
+  'use strict';
+  
+  // Configuration
+  var config = {
+    websiteId: 'e3f5f0d2-4993-44ca-a06d-5c31101943ba',
+    apiUrl: 'https://api.zappy5.com/api/analytics/track',
+    sessionDuration: 30 * 60 * 1000, // 30 minutes
+    visitorDuration: 30 * 24 * 60 * 60 * 1000, // 30 days
+    trackPageViews: true,
+    trackClicks: true,
+    trackFormSubmissions: true
+  };
+  
+  // Generate or retrieve persistent visitor ID (30 days)
+  function getVisitorId() {
+    var visitorKey = 'zappy_visitor_' + config.websiteId;
+    var visitor = null;
+    
+    try {
+      visitor = localStorage.getItem(visitorKey);
+      if (visitor) {
+        var visitorData = JSON.parse(visitor);
+        var now = Date.now();
+        
+        // Check if visitor ID is still valid (30 days)
+        if (now - visitorData.created < config.visitorDuration) {
+          // Update last seen timestamp
+          visitorData.lastSeen = now;
+          localStorage.setItem(visitorKey, JSON.stringify(visitorData));
+          return visitorData.id;
+        }
+      }
+    } catch (e) {
+      console.warn('Zappy Analytics: LocalStorage not available');
+    }
+    
+    // Generate new visitor ID
+    var newVisitorId = 'zv_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9);
+    
+    try {
+      localStorage.setItem(visitorKey, JSON.stringify({
+        id: newVisitorId,
+        created: Date.now(),
+        lastSeen: Date.now()
+      }));
+    } catch (e) {
+      // Continue without local storage
+    }
+    
+    return newVisitorId;
+  }
+  
+  // Generate or retrieve session ID (30 minutes)
+  function getSessionId() {
+    var sessionKey = 'zappy_session_' + config.websiteId;
+    var session = null;
+    
+    try {
+      session = sessionStorage.getItem(sessionKey);
+      if (session) {
+        var sessionData = JSON.parse(session);
+        var now = Date.now();
+        
+        // Check if session is still valid
+        if (now - sessionData.timestamp < config.sessionDuration) {
+          // Update timestamp
+          sessionData.timestamp = now;
+          sessionStorage.setItem(sessionKey, JSON.stringify(sessionData));
+          return sessionData.id;
+        }
+      }
+    } catch (e) {
+      console.warn('Zappy Analytics: SessionStorage not available');
+    }
+    
+    // Generate new session ID
+    var newSessionId = 'zs_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9);
+    
+    try {
+      sessionStorage.setItem(sessionKey, JSON.stringify({
+        id: newSessionId,
+        timestamp: Date.now()
+      }));
+    } catch (e) {
+      // Continue without session storage
+    }
+    
+    return newSessionId;
+  }
+  
+  var visitorId = getVisitorId();
+  var sessionId = getSessionId();
+  
+  // Track an event
+  function trackEvent(eventType, data) {
+    data = data || {};
+    
+    var eventData = {
+      website_id: config.websiteId,
+      event_type: eventType,
+      page_path: window.location.pathname,
+      referrer: document.referrer || 'direct',
+      visitor_id: visitorId,
+      session_id: sessionId,
+      metadata: data
+    };
+    
+    // Use sendBeacon if available (better for page unload events)
+    if (navigator.sendBeacon) {
+      var blob = new Blob([JSON.stringify(eventData)], { type: 'application/json' });
+      navigator.sendBeacon(config.apiUrl, blob);
+    } else {
+      // Fallback to fetch
+      fetch(config.apiUrl, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(eventData),
+        keepalive: true
+      }).catch(function(error) {
+        console.warn('Zappy Analytics: Failed to track event', error);
+      });
+    }
+  }
+  
+  // Track page view
+  if (config.trackPageViews) {
+    trackEvent('pageview', {
+      title: document.title,
+      url: window.location.href
+    });
+  }
+  
+  // Track clicks on important elements
+  if (config.trackClicks) {
+    document.addEventListener('click', function(e) {
+      var target = e.target;
+      
+      // Track button clicks (counted as actions)
+      if (target.tagName === 'BUTTON' || target.closest('button')) {
+        var button = target.tagName === 'BUTTON' ? target : target.closest('button');
+        trackEvent('click', {
+          element: 'button',
+          text: button.textContent.trim().substring(0, 100),
+          id: button.id || null,
+          class: button.className || null
+        });
+      }
+      
+      // Track link clicks (navigation - not counted as actions)
+      else if (target.tagName === 'A' || target.closest('a')) {
+        var link = target.tagName === 'A' ? target : target.closest('a');
+        trackEvent('navigation', {
+          element: 'link',
+          text: link.textContent.trim().substring(0, 100),
+          href: link.href,
+          external: link.hostname !== window.location.hostname
+        });
+      }
+    }, true);
+  }
+  
+  // Track form submissions
+  if (config.trackFormSubmissions) {
+    document.addEventListener('submit', function(e) {
+      var form = e.target;
+      
+      trackEvent('form_submit', {
+        form_id: form.id || null,
+        form_name: form.name || null,
+        form_action: form.action || null,
+        form_method: form.method || 'GET'
+      });
+    }, true);
+  }
+  
+  // Track time on page (send on page unload)
+  var pageLoadTime = Date.now();
+  
+  window.addEventListener('beforeunload', function() {
+    var timeOnPage = Math.floor((Date.now() - pageLoadTime) / 1000); // in seconds
+    
+    trackEvent('page_unload', {
+      time_on_page: timeOnPage,
+      page_path: window.location.pathname
+    });
+  });
+  
+  // Expose tracking function globally for custom events
+  window.zappyAnalytics = {
+    track: trackEvent,
+    getVisitorId: function() { return visitorId; },
+    getSessionId: function() { return sessionId; }
+  };
+  
+})();
+</script>
+<!-- End Zappy Analytics -->
+    <meta property="og:title" content="מי נוחת בישראל? בדוק סיכויי הגעה — SkyPulse IL">
+  <meta property="og:description" content="גלה את הסיכוי לטוס מחו״ל לישראל לפי מדינת מוצא. נתוני נחיתות עדכניים, מצב הטיסות הנכנסות ומידע חיוני לכל מי שמצפה לנוסעים מחו״ל.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="he_IL">
+  
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="מי נוחת בישראל? בדוק סיכויי הגעה — SkyPulse IL">
+  <meta name="twitter:description" content="גלה את הסיכוי לטוס מחו״ל לישראל לפי מדינת מוצא. נתוני נחיתות עדכניים, מצב הטיסות הנכנסות ומידע חיוני לכל מי שמצפה לנוסעים מחו״ל.">
+  
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Favicons -->
+    <link rel="icon" type="image/x-icon" href="/assets/favicon.ico">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48x48.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192x192.png">
+    <link rel="icon" type="image/png" sizes="512x512" href="/assets/favicon-512x512.png">
+    <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+    <!-- Cookie Consent -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/vanilla-cookieconsent@3/dist/cookieconsent.css">
+    <script src="https://cdn.jsdelivr.net/npm/vanilla-cookieconsent@3/dist/cookieconsent.umd.js"></script>
+    <!-- Mickidum Accessibility Toolbar -->
+    <script src="https://cdn.jsdelivr.net/gh/mickidum/acc_toolbar/acctoolbar/acctoolbar.min.js"></script>
+    <link rel="stylesheet" href="/styles.css">
+
+    <style id="zappy-dropdown-submenu-styles">
+      /* ========== DESKTOP DROPDOWN SUBMENU STYLES ========== */
+      /* Base styles for dropdown submenus - parent must be positioned */
+      .nav-menu li:has(.sub-menu), nav li:has(.sub-menu), .navbar li:has(.sub-menu), #navMenu li:has(.sub-menu) { position: relative; }
+      /* Submenu base - hidden by default */
+      .nav-menu .sub-menu, nav .sub-menu, .navbar .sub-menu, #navMenu .sub-menu { display: block !important; position: absolute !important; top: 100%; left: 0; min-width: 220px; background: white; border-radius: 8px; box-shadow: 0 8px 25px rgba(0,0,0,0.15); padding: 8px 0; opacity: 0; visibility: hidden; transform: translateY(10px); transition: all 0.3s ease; z-index: 1000; list-style: none; pointer-events: none; }
+      /* CRITICAL: Desktop hover styles to show dropdown */
+      .nav-menu li:hover > .sub-menu, nav li:hover > .sub-menu, .navbar li:hover > .sub-menu, #navMenu li:hover > .sub-menu { opacity: 1 !important; visibility: visible !important; transform: translateY(0) !important; pointer-events: auto !important; }
+      /* Submenu item styling */
+      .sub-menu li { list-style: none; margin: 0; padding: 0; }
+      .sub-menu a { display: block !important; padding: 10px 16px !important; color: var(--text-dark, #333) !important; font-weight: 500; text-decoration: none; white-space: nowrap; transition: background-color 0.2s; }
+      .sub-menu a:hover { background-color: #f5f5f5; }
+      /* RTL (Hebrew/Arabic) dropdown positioning */
+      [dir="rtl"] .nav-menu .sub-menu, [dir="rtl"] nav .sub-menu, [dir="rtl"] .navbar .sub-menu, html[lang="he"] .nav-menu .sub-menu, html[lang="he"] nav .sub-menu, html[lang="he"] .navbar .sub-menu, html[lang="ar"] .nav-menu .sub-menu, html[lang="ar"] nav .sub-menu, html[lang="ar"] .navbar .sub-menu { left: auto !important; right: 0 !important; }
+      /* Hide empty dropdown menus */
+      .sub-menu:empty, .sub-menu:not(:has(li:not(.zappy-hidden-menu-item))), .sub-menu:not(:has(li)) { display: none !important; opacity: 0 !important; visibility: hidden !important; pointer-events: none !important; }
+      /* Desktop: show submenu on Menu Group hover */
+      li:has(.menu-group-title):hover > .sub-menu { opacity: 1 !important; visibility: visible !important; transform: translateY(0) !important; pointer-events: auto !important; }
+      /* Menu Group title styling */
+      .nav-menu > li > .menu-group-title, #navMenu > li > .menu-group-title { display: inline-block; padding: 0.5rem 1rem; cursor: default; user-select: none; }
+      
+      /* ========== MOBILE SUBMENU STYLES ========== */
+      @media (max-width: 768px) {
+        .nav-menu .sub-menu, nav .sub-menu, .navbar .sub-menu, #navMenu .sub-menu { position: static !important; transform: none !important; box-shadow: none !important; background: transparent !important; max-height: 0; overflow: hidden; opacity: 0; visibility: hidden; transition: max-height 0.3s ease, opacity 0.3s ease; padding: 0 !important; border-radius: 0 !important; }
+        .sub-menu.mobile-expanded { max-height: 500px !important; opacity: 1 !important; visibility: visible !important; padding: 8px 0 8px 16px !important; }
+        [dir="rtl"] .sub-menu.mobile-expanded, html[lang="he"] .sub-menu.mobile-expanded { padding: 8px 16px 8px 0 !important; }
+        /* Disable hover behavior on mobile */
+        .nav-menu li:hover > .sub-menu, nav li:hover > .sub-menu, .navbar li:hover > .sub-menu, #navMenu li:hover > .sub-menu { opacity: 0; visibility: hidden; pointer-events: none; }
+        .nav-menu li > .sub-menu.mobile-expanded, nav li > .sub-menu.mobile-expanded, .navbar li > .sub-menu.mobile-expanded, #navMenu li > .sub-menu.mobile-expanded { opacity: 1 !important; visibility: visible !important; pointer-events: auto !important; }
+        .nav-menu li:has(.sub-menu), nav li:has(.sub-menu), .navbar li:has(.sub-menu), #navMenu li:has(.sub-menu) { display: flex !important; flex-wrap: wrap !important; align-items: center !important; position: relative !important; min-height: 44px !important; }
+        .nav-menu li:has(.sub-menu) > a, nav li:has(.sub-menu) > a, .navbar li:has(.sub-menu) > a, #navMenu li:has(.sub-menu) > a { flex: 1 !important; min-width: 0 !important; }
+        .nav-menu li:has(.sub-menu) > .menu-group-title, nav li:has(.sub-menu) > .menu-group-title, .navbar li:has(.sub-menu) > .menu-group-title, #navMenu li:has(.sub-menu) > .menu-group-title { flex: 1 !important; min-width: 0 !important; padding: 0 !important; line-height: inherit !important; }
+        .nav-menu li:has(.sub-menu) > .sub-menu, nav li:has(.sub-menu) > .sub-menu, .navbar li:has(.sub-menu) > .sub-menu, #navMenu li:has(.sub-menu) > .sub-menu { flex-basis: 100% !important; width: 100% !important; }
+        .nav-menu li:has(.sub-menu) > a [class*="chevron"], .nav-menu li:has(.sub-menu) > a [class*="arrow"], .nav-menu li:has(.sub-menu) > a .fa-chevron-down, .nav-menu li:has(.sub-menu) > a .fa-angle-down, nav li:has(.sub-menu) > a [class*="chevron"], nav li:has(.sub-menu) > a [class*="arrow"], #navMenu li:has(.sub-menu) > a [class*="chevron"], #navMenu li:has(.sub-menu) > a [class*="arrow"] { display: none !important; visibility: hidden !important; }
+        .mobile-submenu-toggle { display: flex !important; align-items: center !important; justify-content: center !important; width: 44px !important; height: auto !important; background: transparent !important; border: none !important; cursor: pointer !important; color: var(--text-dark) !important; position: static !important; flex-shrink: 0 !important; align-self: stretch !important; z-index: 2 !important; padding: 0 !important; margin: 0 !important; }
+        .mobile-submenu-toggle::after { content: '' !important; width: 0 !important; height: 0 !important; border-left: 6px solid transparent !important; border-right: 6px solid transparent !important; border-top: 7px solid currentColor !important; transition: transform 0.3s ease !important; }
+        .mobile-submenu-toggle.expanded::after { transform: rotate(180deg) !important; }
+        .sub-menu a { padding: 10px 0 !important; display: block !important; color: var(--text-dark) !important; }
+        .navbar .sub-menu li a, nav.navbar .sub-menu li a, .zappy-products-dropdown .sub-menu a { color: var(--text-dark) !important; }
+      }
+      @media (min-width: 769px) { .mobile-submenu-toggle { display: none !important; } }
+    </style>
+
+    <style id="mobile-lang-menu-deployed-css">
+    @media (max-width: 768px) {
+      .lang-switcher,
+      .nav-cta-container .lang-switcher,
+      .nav-container .lang-switcher,
+      .navbar .lang-switcher,
+      .navbar .nav-cta-container .lang-switcher,
+      .nav-icons-left .lang-switcher,
+      .nav-ecommerce-icons .lang-switcher { display: none !important; }
+      .mobile-lang-menu { width: 100%; border-top: 1px solid rgba(128,128,128,0.2); padding: 8px 0 0 0; margin-top: 8px; }
+      .mobile-lang-toggle { display: flex !important; align-items: center; justify-content: space-between; width: 100%; padding: 12px 16px; background: none; border: none; cursor: pointer; font-size: 15px; color: inherit; font-family: inherit; }
+      .mobile-lang-toggle::after { content: ''; display: inline-block; width: 8px; height: 8px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg); transition: transform 0.3s ease; margin-left: 8px; }
+      .mobile-lang-toggle.expanded::after { transform: rotate(-135deg); }
+      .mobile-lang-options { max-height: 0; overflow: hidden; transition: max-height 0.3s ease; }
+      .mobile-lang-options.expanded { max-height: 300px; }
+      .mobile-lang-option { display: flex !important; align-items: center; gap: 10px; padding: 10px 24px; text-decoration: none; color: inherit; font-size: 14px; font-family: inherit; }
+      .mobile-lang-option:hover { background: rgba(128,128,128,0.1); }
+      .mobile-lang-option.active { font-weight: 600; opacity: 0.7; pointer-events: none; }
+      .mobile-lang-option img { width: 20px; height: 20px; border-radius: 50%; }
+    }
+    @media (min-width: 769px) {
+      .mobile-lang-menu { display: none !important; }
+    }
+    </style>
+
+    <style id="zappy-widget-visibility">
+      #mic-access-tool-general-button, .mic-access-tool-general-button,
+      #mic-init-access-tool .mic-access-tool-general-button, #mic-init-access-tool #mic-access-tool-general-button,
+      ._access-icon, #mic-access-tool-box, .mic-access-tool-box,
+      #mic-init-access-tool #mic-access-tool-box, div[id*="mic-access-tool-box"], ._access-menu {
+        display: none !important; visibility: hidden !important; opacity: 0 !important; pointer-events: none !important;
+      }
+    </style>
+</head>
+<body>
+
+  <nav class="navbar" dir="rtl">
+  <button class="mobile-toggle" id="mobileToggle" aria-label="Menu">
+    <svg class="hamburger-icon" width="24" height="24" viewbox="0 0 24 24" fill="none">
+      <path d="M3 12h18M3 6h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+    </svg>
+    <svg class="close-icon" width="24" height="24" viewbox="0 0 24 24" fill="none" style="display: none;">
+      <path d="M18 6L6 18M6 6l12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+    </svg>
+  </button>
+
+  <button class="phone-header-btn" data-phone="[business_phone]" aria-label="Call">
+    <svg width="20" height="20" viewbox="0 0 24 24" fill="currentColor">
+      <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+    </svg>
+  </button>
+
+  <div class="nav-container">
+    <div class="nav-right-group"><div class="nav-brand">
+      <a href="/" class="logo-link">
+        <img src="/assets/skypulse-il-logo.webp" alt="SkyPulse IL" class="logo">
+      </a>
+    </div><ul class="nav-menu" id="navMenu"><li><a href="/departures">טיסות יוצאות מישראל</a></li><li><a href="/arrivals">טיסות נכנסות לישראל</a></li></ul></div>
+
+    
+
+    <div class="nav-cta-container">
+      <a href="/contact" class="nav-cta-btn">צור קשר</a>
+    </div>
+  </div>
+</nav>
+<script>
+
+// Navbar Mobile Menu Toggle and Contrast Fix
+(function() {
+  // Use 'load' event instead of 'DOMContentLoaded' to ensure we run AFTER all other scripts
+  window.addEventListener('load', function() {
+    
+    // FIX MOBILE BUTTON CONTRAST
+    // Detect navbar background color and apply contrasting color to mobile buttons
+    const navbar = document.querySelector('.navbar, nav, header');
+    if (!navbar) {
+      console.log('[Navbar] Navbar element not found');
+      return;
+    }
+    
+    // DECLARE VARIABLES EARLY to avoid Temporal Dead Zone errors
+    // These are used in multiple places below
+    let mobileToggle = document.getElementById('mobileToggle') ||
+                       document.querySelector('.mobile-toggle') ||
+                       document.querySelector('.hamburger') ||
+                       document.querySelector('.hamburger-menu') ||
+                       document.querySelector('.menu-toggle') ||
+                       document.querySelector('.burger-menu') ||
+                       document.querySelector('[aria-label="Menu"]') ||
+                       document.querySelector('[aria-label="תפריט"]');
+    
+    const phoneBtn = document.querySelector('.phone-header-btn');
+    
+    const computedStyle = window.getComputedStyle(navbar);
+    let bgColor = computedStyle.backgroundColor;
+    
+    console.log('[Navbar] Initial navbar background:', bgColor);
+    
+    // Check if background is transparent or rgba with 0 alpha
+    const isTransparent = bgColor === 'transparent' || 
+                         bgColor === 'rgba(0, 0, 0, 0)' ||
+                         (bgColor.startsWith('rgba') && bgColor.includes(', 0)'));
+    
+    if (isTransparent) {
+      // Check for background-image or gradient
+      const bgImage = computedStyle.backgroundImage;
+      if (bgImage && bgImage !== 'none') {
+        console.log('[Navbar] Navbar has background image/gradient, using dark text');
+        bgColor = 'rgb(240, 240, 240)'; // Assume light background
+      } else {
+        // Transparent navbar - check body background
+        const bodyBg = window.getComputedStyle(document.body).backgroundColor;
+        console.log('[Navbar] Navbar transparent, using body background:', bodyBg);
+        bgColor = bodyBg;
+      }
+    }
+    
+    // Calculate luminance to determine if background is light or dark
+    const rgb = bgColor.match(/\d+/g);
+    if (rgb && rgb.length >= 3) {
+      const r = parseInt(rgb[0]);
+      const g = parseInt(rgb[1]);
+      const b = parseInt(rgb[2]);
+      const luminance = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+      
+      // Mobile button colors are set by Claude's AI-generated CSS (same as .nav-menu a)
+      // No dynamic color overrides needed - colors come from the generated navbar CSS
+      console.log('[Navbar] Mobile button colors preserved from Claude CSS (luminance:', luminance.toFixed(2) + ')');
+      
+      // FIX ICON SIZES - Ensure SVGs are properly sized and visible
+      // INJECT CRITICAL CSS TO OVERRIDE ANY CONFLICTING RULES
+      const criticalCSS = document.createElement('style');
+      criticalCSS.id = 'zappy-mobile-nav-fix';
+      const htmlLang = document.documentElement.lang || 'en';
+      const htmlDir = document.documentElement.dir || 'ltr';
+      // Check both dir attribute AND lang for RTL detection
+      // dir="rtl" is the most reliable indicator
+      const isRTL = htmlDir === 'rtl' || htmlLang === 'he' || htmlLang === 'ar';
+      
+      criticalCSS.textContent = `
+        /* Hide mobile buttons on desktop, show only on mobile */
+        @media (min-width: 769px) {
+          .mobile-toggle,
+          .phone-header-btn {
+            display: none !important;
+          }
+        }
+        
+        /* Show and position mobile buttons correctly on mobile */
+        @media (max-width: 768px) {
+          .mobile-toggle,
+          .phone-header-btn {
+            position: absolute !important;
+            top: 50% !important;
+            transform: translateY(-50%) !important;
+            z-index: 1001 !important;
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            width: 36px !important;
+            height: 36px !important;
+            border-radius: 50% !important;
+            border: none !important;
+            cursor: pointer !important;
+            padding: 6px !important;
+            background: none !important;
+            color: var(--nav-text, var(--text-dark)) !important;
+          }
+          
+          /* LTR positioning (default): hamburger LEFT, phone RIGHT */
+          html:not([dir="rtl"]):not([lang="he"]):not([lang="ar"]) .mobile-toggle,
+          html[dir="ltr"] .mobile-toggle {
+            left: 12px !important;
+            right: auto !important;
+          }
+          html:not([dir="rtl"]):not([lang="he"]):not([lang="ar"]) .phone-header-btn,
+          html[dir="ltr"] .phone-header-btn {
+            right: 12px !important;
+            left: auto !important;
+          }
+          
+          /* RTL positioning: hamburger RIGHT, phone LEFT */
+          html[dir="rtl"] .mobile-toggle,
+          html[lang="he"] .mobile-toggle,
+          html[lang="ar"] .mobile-toggle {
+            right: 12px !important;
+            left: auto !important;
+          }
+          html[dir="rtl"] .phone-header-btn,
+          html[lang="he"] .phone-header-btn,
+          html[lang="ar"] .phone-header-btn {
+            left: 12px !important;
+            right: auto !important;
+          }
+          
+          /* CRITICAL: Ensure nav-container has min-height on mobile */
+          /* All children are positioned absolutely/fixed on mobile, so height:auto collapses to 0 */
+          .nav-container {
+            min-height: 70px !important;
+            position: relative !important;
+          }
+          
+          /* Ensure SVG icons are properly sized and inherit color */
+          .mobile-toggle svg,
+          .phone-header-btn svg {
+            width: 24px !important;
+            height: 24px !important;
+            /* Don't force display - let JavaScript control hamburger/close toggle */
+          }
+          
+          /* Reset nav-cta-container on mobile - remove desktop box-shadow/padding */
+          /* that creates a visible ghost box when CTA button is hidden */
+          .nav-cta-container {
+            box-shadow: none !important;
+            padding: 0 !important;
+          }
+          
+          /* Hide nav-cta-container entirely on mobile when there's no lang-switcher */
+          /* (only the CTA button is inside, and it's hidden on mobile) */
+          .nav-cta-container:not(:has(.lang-switcher)) {
+            display: none !important;
+          }
+          
+          /* CRITICAL: Prevent hero image fade gradient from bleeding over headline text */
+          /* The .image-fade-gradient has bottom: -30px (extends below parent) */
+          /* On mobile stacked layout, this overlaps the h1 text below the image */
+          .hero-image-column {
+            overflow: hidden !important;
+          }
+          .image-fade-gradient {
+            bottom: 0 !important;
+          }
+          
+          /* Hide desktop language switcher on mobile - hamburger menu handles it */
+          /* High specificity to override stored CSS */
+          .lang-switcher,
+          .nav-cta-container .lang-switcher,
+          .nav-container .lang-switcher,
+          .navbar .lang-switcher,
+          .navbar .nav-cta-container .lang-switcher {
+            display: none !important;
+          }
+        }
+      `;
+      
+      // Remove existing fix if present and inject new one
+      const existing = document.getElementById('zappy-mobile-nav-fix');
+      if (existing) existing.remove();
+      document.head.appendChild(criticalCSS);
+      
+      console.log('[Navbar] Critical CSS injected for mobile nav positioning');
+      
+      // ONLY apply inline positioning styles on mobile viewport
+      // On desktop, the CSS handles hiding these buttons with display: none
+      // Inline styles were breaking desktop layout by overriding CSS
+      const isMobileViewport = window.innerWidth <= 768;
+      
+      if (mobileToggle) {
+        // Icon sizing applies to all viewports for consistency
+        const hamburgerIcon = mobileToggle.querySelector('.hamburger-icon');
+        const closeIcon = mobileToggle.querySelector('.close-icon');
+        
+        if (hamburgerIcon) {
+          hamburgerIcon.style.setProperty('width', '24px', 'important');
+          hamburgerIcon.style.setProperty('height', '24px', 'important');
+          hamburgerIcon.style.setProperty('display', 'block', 'important'); // Show hamburger by default
+        }
+        if (closeIcon) {
+          closeIcon.style.setProperty('width', '24px', 'important');
+          closeIcon.style.setProperty('height', '24px', 'important');
+          closeIcon.style.setProperty('display', 'none', 'important'); // Hide close icon by default
+        }
+        
+        // ONLY set positioning inline styles on mobile
+        if (isMobileViewport) {
+          mobileToggle.style.setProperty('position', 'absolute', 'important');
+          mobileToggle.style.setProperty('top', '50%', 'important');
+          mobileToggle.style.setProperty('transform', 'translateY(-50%)', 'important');
+          mobileToggle.style.setProperty('z-index', '1001', 'important');
+          
+          // Clear any inline left/right so CSS can take over based on html[dir]
+          mobileToggle.style.removeProperty('left');
+          mobileToggle.style.removeProperty('right');
+          
+          console.log('[Navbar] Mobile toggle positioning applied (mobile viewport)');
+        } else {
+          // On desktop, clear any positioning styles to let CSS handle it
+          mobileToggle.style.removeProperty('position');
+          mobileToggle.style.removeProperty('top');
+          mobileToggle.style.removeProperty('transform');
+          mobileToggle.style.removeProperty('z-index');
+          mobileToggle.style.removeProperty('left');
+          mobileToggle.style.removeProperty('right');
+          console.log('[Navbar] Desktop viewport - cleared mobile toggle inline positioning');
+        }
+      }
+      
+      if (phoneBtn) {
+        // Icon sizing applies to all viewports
+        const phoneIcon = phoneBtn.querySelector('svg');
+        if (phoneIcon) {
+          phoneIcon.style.width = '24px';
+          phoneIcon.style.height = '24px';
+          phoneIcon.setAttribute('width', '24');
+          phoneIcon.setAttribute('height', '24');
+        }
+        
+        // ONLY set positioning inline styles on mobile
+        if (isMobileViewport) {
+          phoneBtn.style.setProperty('position', 'absolute', 'important');
+          phoneBtn.style.setProperty('top', '50%', 'important');
+          phoneBtn.style.setProperty('transform', 'translateY(-50%)', 'important');
+          phoneBtn.style.setProperty('z-index', '1001', 'important');
+          
+          // Clear any inline left/right so CSS can take over based on html[dir]
+          phoneBtn.style.removeProperty('left');
+          phoneBtn.style.removeProperty('right');
+          
+          console.log('[Navbar] Phone button positioning applied (mobile viewport)');
+        } else {
+          // On desktop, clear any positioning styles to let CSS handle it
+          phoneBtn.style.removeProperty('position');
+          phoneBtn.style.removeProperty('top');
+          phoneBtn.style.removeProperty('transform');
+          phoneBtn.style.removeProperty('z-index');
+          phoneBtn.style.removeProperty('left');
+          phoneBtn.style.removeProperty('right');
+          console.log('[Navbar] Desktop viewport - cleared phone button inline positioning');
+        }
+      }
+    } else {
+      console.log('[Navbar] Could not parse background color:', bgColor);
+    }
+    
+    // MOBILE MENU TOGGLE
+    // Re-query in case DOM changed (mobileToggle already declared at top of function)
+    mobileToggle = document.getElementById('mobileToggle') ||
+                   document.querySelector('.mobile-toggle') ||
+                   document.querySelector('.hamburger') ||
+                   document.querySelector('.hamburger-menu') ||
+                   document.querySelector('.menu-toggle') ||
+                   document.querySelector('.burger-menu') ||
+                   document.querySelector('[aria-label="Menu"]') ||
+                   document.querySelector('[aria-label="תפריט"]');
+    
+    // EXPANDED SEARCH: Find nav menu by ID or class
+    const navMenu = document.getElementById('navMenu') ||
+                  document.querySelector('.nav-menu') ||
+                  document.querySelector('.nav-links') ||
+                  document.querySelector('nav ul:not(.submenu)');
+    
+    if (!mobileToggle || !navMenu) {
+      console.log('[Navbar] Mobile toggle or menu not found:', { toggle: !!mobileToggle, menu: !!navMenu });
+      return;
+    }
+    
+    // Ensure navMenu has ID for CSS targeting
+    if (!navMenu.id) {
+      navMenu.id = 'navMenu';
+    }
+    
+    console.log('[Navbar] Initializing mobile menu...');
+    
+    // Remove any existing event listeners by cloning the button
+    const newToggle = mobileToggle.cloneNode(true);
+    mobileToggle.parentNode.replaceChild(newToggle, mobileToggle);
+    
+    // Toggle menu on button click - use newToggle now
+    newToggle.addEventListener('click', function(e) {
+      e.preventDefault();
+      e.stopPropagation();
+      
+      const hamburgerIcon = this.querySelector('.hamburger-icon');
+      const closeIcon = this.querySelector('.close-icon');
+      const isActive = navMenu.classList.contains('active');
+      
+      if (isActive) {
+        // Close menu
+        navMenu.classList.remove('active');
+        if (hamburgerIcon) hamburgerIcon.style.setProperty('display', 'block', 'important');
+        if (closeIcon) closeIcon.style.setProperty('display', 'none', 'important');
+        document.body.style.overflow = '';
+        console.log('[Navbar] Menu closed');
+      } else {
+        // Open menu
+        navMenu.classList.add('active');
+        if (hamburgerIcon) hamburgerIcon.style.setProperty('display', 'none', 'important');
+        if (closeIcon) closeIcon.style.setProperty('display', 'block', 'important');
+        document.body.style.overflow = 'hidden';
+        console.log('[Navbar] Menu opened');
+      }
+    });
+    
+    // Close menu when clicking nav links (but NOT dropdown toggles)
+    const navLinks = navMenu.querySelectorAll('a');
+    navLinks.forEach(function(link) {
+      link.addEventListener('click', function() {
+        // Don't close if it's a dropdown child (unless it's a real navigation link)
+        if (this.getAttribute('href') === '#') return;
+        
+        const hamburgerIcon = newToggle.querySelector('.hamburger-icon');
+        const closeIcon = newToggle.querySelector('.close-icon');
+        
+        navMenu.classList.remove('active');
+        if (hamburgerIcon) hamburgerIcon.style.setProperty('display', 'block', 'important');
+        if (closeIcon) closeIcon.style.setProperty('display', 'none', 'important');
+        document.body.style.overflow = '';
+        console.log('[Navbar] Menu closed (link clicked)');
+      });
+    });
+    
+    // DROPDOWN MENU TOGGLE (for mobile and touch devices)
+    var dropdownToggles = navMenu.querySelectorAll('.dropdown-toggle');
+    dropdownToggles.forEach(function(toggle) {
+      toggle.addEventListener('click', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        var parent = this.closest('.nav-dropdown');
+        if (!parent) return;
+        
+        // Close other open dropdowns at the same level
+        var siblings = parent.parentNode.querySelectorAll('.nav-dropdown.open');
+        siblings.forEach(function(sib) {
+          if (sib !== parent) sib.classList.remove('open');
+        });
+        
+        parent.classList.toggle('open');
+        console.log('[Navbar] Dropdown toggled:', parent.classList.contains('open') ? 'open' : 'closed');
+      });
+    });
+    
+    // Close dropdowns when clicking outside
+    document.addEventListener('click', function(e) {
+      if (!e.target.closest('.nav-dropdown')) {
+        var openDropdowns = document.querySelectorAll('.nav-dropdown.open');
+        openDropdowns.forEach(function(dd) { dd.classList.remove('open'); });
+      }
+    });
+    
+    console.log('[Navbar] Dropdown handlers initialized for ' + dropdownToggles.length + ' dropdowns');
+    
+    // Phone button functionality (phoneBtn already declared at top of function)
+    if (phoneBtn) {
+      phoneBtn.addEventListener('click', function() {
+        // Get phone number from placeholder in page or use default
+        const phoneLinks = document.querySelectorAll('a[href^="tel:"]');
+        const phoneNumber = phoneLinks.length > 0 
+          ? phoneLinks[0].getAttribute('href').replace('tel:', '')
+          : '[business_phone]';
+        
+        window.location.href = 'tel:' + phoneNumber;
+        console.log('[Navbar] Phone button clicked');
+      });
+    }
+    
+    console.log('[Navbar] Mobile menu initialized successfully');
+    
+    // === WHATSAPP BUTTON VISIBILITY FIX ===
+    // Ensure WhatsApp floating button is hidden on desktop and visible on mobile
+    // IMPORTANT: Only target the floating button by its class, NOT generic wa.me links
+    const handleWhatsAppVisibility = function() {
+      const whatsappBtn = document.querySelector('.whatsapp-float');
+      if (whatsappBtn) {
+        const isDesktop = window.innerWidth >= 769;
+        if (isDesktop) {
+          whatsappBtn.style.setProperty('display', 'none', 'important');
+          whatsappBtn.style.setProperty('visibility', 'hidden', 'important');
+          whatsappBtn.style.setProperty('opacity', '0', 'important');
+          whatsappBtn.style.setProperty('pointer-events', 'none', 'important');
+          console.log('[WhatsApp] Button hidden on desktop');
+        } else {
+          whatsappBtn.style.removeProperty('display');
+          whatsappBtn.style.removeProperty('visibility');
+          whatsappBtn.style.removeProperty('opacity');
+          whatsappBtn.style.removeProperty('pointer-events');
+          console.log('[WhatsApp] Button visible on mobile');
+        }
+      }
+    };
+    
+    // Run on load
+    handleWhatsAppVisibility();
+    
+    // Run on resize with debouncing
+    let resizeTimer;
+    window.addEventListener('resize', function() {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(handleWhatsAppVisibility, 100);
+    });
+  });
+})();
+
+</script>
+  
+  <main>
+    <section class="arrivals-overview-section" data-layout-spec="טיסות נכנסות לישראל-overview" dir="rtl">
+  <div class="arrivals-overview-container">
+    <div class="arrivals-overview-grid">
+
+      <!-- Text Column (START = RIGHT in RTL) -->
+      <div class="arrivals-overview-text">
+        <div class="arrivals-overview-badge">
+          <i class="fa-solid fa-plane-arrival" aria-hidden="true"></i>
+          <span>טיסות נכנסות לישראל</span>
+        </div>
+        <h1 class="arrivals-overview-heading">סיכוי לנחות בישראל<br>מכל מקום בעולם</h1>
+        <p class="arrivals-overview-body">הדף מציג את הסיכוי הכללי לנחיתה בישראל מחו"ל — ומפרט את ההסתברויות לפי כל מדינת מוצא בנפרד. הנתונים מבוססים על מידע ציבורי ומשקפים את מצב הטיסות הנכנסות לנמל התעופה בן-גוריון בזמן אמת.</p>
+        <div class="arrivals-overview-meta">
+          <div class="arrivals-meta-item">
+            <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+            <span>נמל תעופה בן-גוריון, לוד</span>
+          </div>
+          <div class="arrivals-meta-divider" aria-hidden="true"></div>
+          <div class="arrivals-meta-item">
+            <i class="fa-solid fa-globe" aria-hidden="true"></i>
+            <span>מעל 40 מדינות מוצא</span>
+          </div>
+          <div class="arrivals-meta-divider" aria-hidden="true"></div>
+          <div class="arrivals-meta-item">
+            <i class="fa-regular fa-clock" aria-hidden="true"></i>
+            <span>עדכון שוטף</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Image Column (END = LEFT in RTL) -->
+      <figure class="arrivals-overview-figure">
+        <div class="arrivals-overview-img-wrapper">
+          <img data-placeholder="arrivals-overview-image-1" data-context="Wide editorial aviation photograph showing a commercial passenger airplane on final approach descending toward Ben-Gurion International Airport in Israel, clear blue sky, runway visible below, dramatic perspective from slightly below and behind the aircraft, bright daylight, photojournalistic style, clean and trustworthy mood" width="660" height="480" src="/assets/site-arrivals-overview-image-1.webp" alt="מטוס נוסעים בגישה לנחיתה בנמל התעופה בן-גוריון">
+          <div class="arrivals-img-stat-chip">
+            <span class="chip-label">סיכוי נחיתה כללי</span>
+            <span class="chip-value">עדכני</span>
+          </div>
+        </div>
+        <figcaption class="arrivals-overview-figcaption">נחיתות בנמל התעופה בן-גוריון · מידע טיסות ישראל</figcaption>
+      </figure>
+
+    </div>
+  </div>
+
+  <!-- Bottom Divider: curved fade to light -->
+  <div class="arrivals-overview-divider-wrapper">
+    <svg data-no-icon-edit="true" aria-hidden="true" viewbox="0 0 1440 72" preserveaspectratio="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M0,72 L0,36 Q180,8 360,28 T720,18 Q900,8 1080,28 T1440,20 L1440,72 Z" fill="#FFFFFF"></path>
+    </svg>
+  </div>
+</section>
+
+<section class="arrivals-scoreboard-section" data-layout-spec="טיסות נכנסות לישראל-scoreboard" dir="rtl">
+  <div class="arrivals-scoreboard-container">
+
+    <!-- Section Header -->
+    <header class="arrivals-scoreboard-header">
+      <div class="arrivals-header-label">
+        <span class="arrivals-pulse-dot"></span>
+        <small>עדכון בזמן אמת</small>
+      </div>
+      <h2 class="arrivals-scoreboard-title">סיכוי לנחות בישראל מחו״ל</h2>
+      <p class="arrivals-scoreboard-subtitle">סקירה כוללת של הסיכויים לנחיתות בישראל ממרכזי התעופה העיקריים בעולם — לפי אזור מוצא</p>
+    </header>
+
+    <!-- Main Grid -->
+    <div class="arrivals-main-grid">
+
+      <!-- MAIN HERO CARD -->
+      <article class="arrivals-hero-card">
+        <div class="arrivals-hero-card-inner">
+          <div class="arrivals-hero-top">
+            <div class="arrivals-hero-icon">
+              <svg data-element-type="icon" data-icon-type="svg" width="32" height="32" viewbox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M16 3L28 10V22L16 29L4 22V10L16 3Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"></path>
+                <path d="M8 18L13 13L17 17L24 10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                <circle cx="24" cy="10" r="2" fill="currentColor"></circle>
+              </svg>
+            </div>
+            <div class="arrivals-hero-meta">
+              <small class="arrivals-hero-label">סיכוי כולל לנחיתה בישראל</small>
+              <div class="arrivals-hero-badge arrivals-badge-high">גבוה</div>
+            </div>
+          </div>
+
+          <div class="arrivals-hero-percent-block">
+            <span class="arrivals-hero-percent">74<span class="arrivals-percent-symbol">%</span></span>
+            <div class="arrivals-hero-bar-wrap">
+              <div class="arrivals-hero-bar">
+                <div class="arrivals-hero-bar-fill" style="width:74%"></div>
+              </div>
+              <small class="arrivals-bar-label">מתוך כלל הטיסות הנכנסות לישראל</small>
+            </div>
+          </div>
+
+          <div class="arrivals-hero-divider"></div>
+
+          <div class="arrivals-hero-stats-row">
+            <div class="arrivals-hero-stat">
+              <span class="arrivals-stat-num">142</span>
+              <small class="arrivals-stat-desc">טיסות נכנסות אתמול</small>
+            </div>
+            <div class="arrivals-hero-stat-sep"></div>
+            <div class="arrivals-hero-stat">
+              <span class="arrivals-stat-num">38</span>
+              <small class="arrivals-stat-desc">מדינות מוצא פעילות</small>
+            </div>
+            <div class="arrivals-hero-stat-sep"></div>
+            <div class="arrivals-hero-stat">
+              <span class="arrivals-stat-num">96%</span>
+              <small class="arrivals-stat-desc">דיוק תחזית שבועי</small>
+            </div>
+          </div>
+
+          <div class="arrivals-hero-note">
+            <svg data-element-type="icon" data-icon-type="svg" width="14" height="14" viewbox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <circle cx="8" cy="8" r="7" stroke="currentColor" stroke-width="1.4"></circle>
+              <path d="M8 7v4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"></path>
+              <circle cx="8" cy="5" r="0.8" fill="currentColor"></circle>
+            </svg>
+            <small>הנתונים מבוססים על מידע תעופתי מצטבר ומעודכנים מדי שעה</small>
+          </div>
+        </div>
+      </article>
+
+      <!-- SUPPORTING CARDS GRID -->
+      <div class="arrivals-support-grid">
+
+        <!-- Europe -->
+        <article class="arrivals-region-card">
+          <div class="arrivals-region-card-top">
+            <div class="arrivals-region-icon arrivals-region-icon--europe">
+              <svg data-element-type="icon" data-icon-type="svg" width="20" height="20" viewbox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.5"></circle>
+                <path d="M3 12h18M12 3c-2.5 3-4 5.5-4 9s1.5 6 4 9M12 3c2.5 3 4 5.5 4 9s-1.5 6-4 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path>
+              </svg>
+            </div>
+            <div class="arrivals-region-info">
+              <h3 class="arrivals-region-name">אירופה</h3>
+              <small class="arrivals-region-sub">טיסות ישירות ועם עצירה</small>
+            </div>
+            <div class="arrivals-region-pct arrivals-pct--high">82%</div>
+          </div>
+          <div class="arrivals-region-bar">
+            <div class="arrivals-region-bar-fill arrivals-fill--high" style="width:82%"></div>
+          </div>
+          <div class="arrivals-region-footer">
+            <small class="arrivals-region-detail">
+              <span class="arrivals-dot arrivals-dot--high"></span>לונדון, פריז, ברלין, רומא פעילות
+            </small>
+          </div>
+        </article>
+
+        <!-- Middle East & Near -->
+        <article class="arrivals-region-card">
+          <div class="arrivals-region-card-top">
+            <div class="arrivals-region-icon arrivals-region-icon--near">
+              <svg data-element-type="icon" data-icon-type="svg" width="20" height="20" viewbox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"></path>
+                <circle cx="12" cy="9" r="2.5" stroke="currentColor" stroke-width="1.5"></circle>
+              </svg>
+            </div>
+            <div class="arrivals-region-info">
+              <h3 class="arrivals-region-name">המזרח הקרוב</h3>
+              <small class="arrivals-region-sub">ירדן, מצרים, UAE, מרוקו</small>
+            </div>
+            <div class="arrivals-region-pct arrivals-pct--high">91%</div>
+          </div>
+          <div class="arrivals-region-bar">
+            <div class="arrivals-region-bar-fill arrivals-fill--high" style="width:91%"></div>
+          </div>
+          <div class="arrivals-region-footer">
+            <small class="arrivals-region-detail">
+              <span class="arrivals-dot arrivals-dot--high"></span>רוב הקווים האזוריים פעילים
+            </small>
+          </div>
+        </article>
+
+        <!-- North America -->
+        <article class="arrivals-region-card">
+          <div class="arrivals-region-card-top">
+            <div class="arrivals-region-icon arrivals-region-icon--america">
+              <svg data-element-type="icon" data-icon-type="svg" width="20" height="20" viewbox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M21 16l-4-8-3 4-2-3-4 7H3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                <rect x="3" y="3" width="18" height="18" rx="2" stroke="currentColor" stroke-width="1.5"></rect>
+              </svg>
+            </div>
+            <div class="arrivals-region-info">
+              <h3 class="arrivals-region-name">צפון אמריקה</h3>
+              <small class="arrivals-region-sub">ניו יורק, לוס אנג׳לס, טורונטו</small>
+            </div>
+            <div class="arrivals-region-pct arrivals-pct--medium">68%</div>
+          </div>
+          <div class="arrivals-region-bar">
+            <div class="arrivals-region-bar-fill arrivals-fill--medium" style="width:68%"></div>
+          </div>
+          <div class="arrivals-region-footer">
+            <small class="arrivals-region-detail">
+              <span class="arrivals-dot arrivals-dot--medium"></span>מספר קווים עם הגבלות
+            </small>
+          </div>
+        </article>
+
+        <!-- Asia & Far East -->
+        <article class="arrivals-region-card">
+          <div class="arrivals-region-card-top">
+            <div class="arrivals-region-icon arrivals-region-icon--asia">
+              <svg data-element-type="icon" data-icon-type="svg" width="20" height="20" viewbox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M3 12h3l2-4 3 8 2-5 2 3 2-2h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.5"></circle>
+              </svg>
+            </div>
+            <div class="arrivals-region-info">
+              <h3 class="arrivals-region-name">אסיה והמזרח הרחוק</h3>
+              <small class="arrivals-region-sub">בנגקוק, דובאי, מומבאי</small>
+            </div>
+            <div class="arrivals-region-pct arrivals-pct--medium">61%</div>
+          </div>
+          <div class="arrivals-region-bar">
+            <div class="arrivals-region-bar-fill arrivals-fill--medium" style="width:61%"></div>
+          </div>
+          <div class="arrivals-region-footer">
+            <small class="arrivals-region-detail">
+              <span class="arrivals-dot arrivals-dot--medium"></span>חלק מהקווים מושהים
+            </small>
+          </div>
+        </article>
+
+        <!-- Africa -->
+        <article class="arrivals-region-card">
+          <div class="arrivals-region-card-top">
+            <div class="arrivals-region-icon arrivals-region-icon--africa">
+              <svg data-element-type="icon" data-icon-type="svg" width="20" height="20" viewbox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M12 3C7 3 3 7 3 12s4 9 9 9 9-4 9-9-4-9-9-9z" stroke="currentColor" stroke-width="1.5"></path>
+                <path d="M8 8l2 3-1 4 3 2 2-3 3 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+              </svg>
+            </div>
+            <div class="arrivals-region-info">
+              <h3 class="arrivals-region-name">אפריקה</h3>
+              <small class="arrivals-region-sub">קהיר, אדיס אבבה, נירובי</small>
+            </div>
+            <div class="arrivals-region-pct arrivals-pct--low">44%</div>
+          </div>
+          <div class="arrivals-region-bar">
+            <div class="arrivals-region-bar-fill arrivals-fill--low" style="width:44%"></div>
+          </div>
+          <div class="arrivals-region-footer">
+            <small class="arrivals-region-detail">
+              <span class="arrivals-dot arrivals-dot--low"></span>קווים מוגבלים בלבד
+            </small>
+          </div>
+        </article>
+
+        <!-- South America -->
+        <article class="arrivals-region-card">
+          <div class="arrivals-region-card-top">
+            <div class="arrivals-region-icon arrivals-region-icon--south">
+              <svg data-element-type="icon" data-icon-type="svg" width="20" height="20" viewbox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M12 2l2 4h4l-3 3 1 4-4-2-4 2 1-4-3-3h4z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"></path>
+                <path d="M5 20h14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path>
+              </svg>
+            </div>
+            <div class="arrivals-region-info">
+              <h3 class="arrivals-region-name">דרום אמריקה</h3>
+              <small class="arrivals-region-sub">סאו פאולו, בואנוס איירס</small>
+            </div>
+            <div class="arrivals-region-pct arrivals-pct--low">52%</div>
+          </div>
+          <div class="arrivals-region-bar">
+            <div class="arrivals-region-bar-fill arrivals-fill--medium" style="width:52%"></div>
+          </div>
+          <div class="arrivals-region-footer">
+            <small class="arrivals-region-detail">
+              <span class="arrivals-dot arrivals-dot--medium"></span>טיסות עם עצירה בלבד
+            </small>
+          </div>
+        </article>
+
+      </div>
+      <!-- end support grid -->
+
+    </div>
+    <!-- end main grid -->
+
+    <!-- Legend Row -->
+    <div class="arrivals-legend-row">
+      <div class="arrivals-legend-item">
+        <span class="arrivals-legend-swatch arrivals-legend-high"></span>
+        <small>סיכוי גבוה (70%+)</small>
+      </div>
+      <div class="arrivals-legend-item">
+        <span class="arrivals-legend-swatch arrivals-legend-medium"></span>
+        <small>סיכוי בינוני (45%–69%)</small>
+      </div>
+      <div class="arrivals-legend-item">
+        <span class="arrivals-legend-swatch arrivals-legend-low"></span>
+        <small>סיכוי נמוך (מתחת ל-45%)</small>
+      </div>
+      <div class="arrivals-legend-updated">
+        <svg data-element-type="icon" data-icon-type="svg" width="12" height="12" viewbox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <circle cx="8" cy="8" r="6.5" stroke="currentColor" stroke-width="1.3"></circle>
+          <path d="M8 4.5V8l2.5 2" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"></path>
+        </svg>
+        <small>עדכון אחרון: היום, 14:30</small>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Bottom divider: contour/map edge -->
+  <div class="arrivals-scoreboard-divider-wrapper">
+    <svg data-no-icon-edit="true" aria-hidden="true" viewbox="0 0 1200 70" preserveaspectratio="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M0,70 L0,32 Q30,28 60,34 T120,30 Q160,26 200,33 T280,29 Q320,24 370,31 T450,27 Q490,22 540,30 T620,26 Q660,20 710,28 T790,24 Q840,18 890,26 T970,22 Q1010,17 1060,25 T1140,21 L1200,24 L1200,70 Z" fill="#F7F9FC"></path>
+    </svg>
+  </div>
+
+</section>
+
+<section class="arrivals-atlas-section" data-layout-spec="טיסות נכנסות לישראל-atlas" dir="rtl">
+  <div class="arrivals-atlas-container">
+
+    <!-- Intro Block -->
+    <div class="arrivals-atlas-intro">
+      <div class="arrivals-atlas-intro-text">
+        <span class="arrivals-atlas-badge">נחיתות בישראל</span>
+        <h2 class="arrivals-atlas-title">סיכוי לטוס מחו״ל לישראל — לפי מדינה</h2>
+        <p class="arrivals-atlas-subtitle">מידע עדכני על הסיכוי לנחיתה בישראל מכל מדינה בנפרד. הנתונים משקפים את מצב הטיסות הנכנסות לנמל התעופה בן גוריון ומספקים תמונה ברורה על הפעלת קווים בינלאומיים לישראל.</p>
+        <div class="arrivals-atlas-meta">
+          <span class="arrivals-atlas-meta-item"><i class="fa fa-plane-arrival" aria-hidden="true"></i> 10 מדינות מוצג</span>
+          <span class="arrivals-atlas-meta-sep"></span>
+          <span class="arrivals-atlas-meta-item"><i class="fa fa-clock-o" aria-hidden="true"></i> עדכון אחרון: היום</span>
+          <span class="arrivals-atlas-meta-sep"></span>
+          <span class="arrivals-atlas-meta-item"><i class="fa fa-map-marker" aria-hidden="true"></i> נמל ב״ג — TLV</span>
+        </div>
+      </div>
+      <div class="arrivals-atlas-intro-map">
+        <div class="arrivals-atlas-map-card">
+          <div class="arrivals-atlas-map-label">מפת טיסות נכנסות לישראל</div>
+          <img data-placeholder="arrivals-atlas-image-1" data-context="Minimal clean world map with flight route lines converging toward Israel (Tel Aviv), shown on a light gray/white background. Style: aviation briefing document, premium infographic, calm and editorial. Route lines in soft blue and teal, Israel highlighted. No text overlays, just the map graphic." width="600" height="400" src="/assets/site-arrivals-atlas-image-1.webp" alt="מפת טיסות נכנסות לישראל מרחבי העולם" class="arrivals-atlas-map-img">
+          <div class="arrivals-atlas-map-footer">
+            <span class="arrivals-atlas-map-note"><i class="fa fa-info-circle" aria-hidden="true"></i> קווים מייצגים מסלולי טיסה פעילים לישראל</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Country Tiles Grid -->
+    <div class="arrivals-atlas-grid-header">
+      <h3 class="arrivals-atlas-grid-title">נחיתות לפי מדינת מוצא</h3>
+      <span class="arrivals-atlas-grid-subtitle">לחץ על כרטיס מדינה לפרטים נוספים</span>
+    </div>
+
+    <div class="arrivals-atlas-grid">
+
+      <!-- France -->
+      <article class="arrivals-atlas-tile">
+        <div class="arrivals-atlas-tile-header">
+          <div class="arrivals-atlas-tile-flag-wrap">
+            <span class="arrivals-atlas-flag-emoji">🇫🇷</span>
+          </div>
+          <div class="arrivals-atlas-tile-country-info">
+            <h3 class="arrivals-atlas-tile-country">צרפת</h3>
+            <span class="arrivals-atlas-tile-iata">CDG · ORY</span>
+          </div>
+          <div class="arrivals-atlas-tile-prob arrivals-atlas-prob-high">85%</div>
+        </div>
+        <div class="arrivals-atlas-prob-bar-wrap">
+          <div class="arrivals-atlas-prob-bar" style="--prob-width: 85%"></div>
+        </div>
+        <p class="arrivals-atlas-tile-note">רצף טיסות יציב. Air France ו-El Al מפעילות קווים קבועים מפריז לת״א.</p>
+        <div class="arrivals-atlas-tile-status arrivals-atlas-status-active"><i class="fa fa-circle" aria-hidden="true"></i> פעיל באופן מלא</div>
+      </article>
+
+      <!-- United Kingdom -->
+      <article class="arrivals-atlas-tile">
+        <div class="arrivals-atlas-tile-header">
+          <div class="arrivals-atlas-tile-flag-wrap">
+            <span class="arrivals-atlas-flag-emoji">🇬🇧</span>
+          </div>
+          <div class="arrivals-atlas-tile-country-info">
+            <h3 class="arrivals-atlas-tile-country">בריטניה</h3>
+            <span class="arrivals-atlas-tile-iata">LHR · LGW · STN</span>
+          </div>
+          <div class="arrivals-atlas-tile-prob arrivals-atlas-prob-high">80%</div>
+        </div>
+        <div class="arrivals-atlas-prob-bar-wrap">
+          <div class="arrivals-atlas-prob-bar" style="--prob-width: 80%"></div>
+        </div>
+        <p class="arrivals-atlas-tile-note">British Airways ו-El Al מספקות כיסוי רחב. מספר חברות low-cost פועלות מ-Gatwick.</p>
+        <div class="arrivals-atlas-tile-status arrivals-atlas-status-active"><i class="fa fa-circle" aria-hidden="true"></i> פעיל באופן מלא</div>
+      </article>
+
+      <!-- United States -->
+      <article class="arrivals-atlas-tile">
+        <div class="arrivals-atlas-tile-header">
+          <div class="arrivals-atlas-tile-flag-wrap">
+            <span class="arrivals-atlas-flag-emoji">🇺🇸</span>
+          </div>
+          <div class="arrivals-atlas-tile-country-info">
+            <h3 class="arrivals-atlas-tile-country">ארצות הברית</h3>
+            <span class="arrivals-atlas-tile-iata">JFK · EWR · LAX</span>
+          </div>
+          <div class="arrivals-atlas-tile-prob arrivals-atlas-prob-high">78%</div>
+        </div>
+        <div class="arrivals-atlas-prob-bar-wrap">
+          <div class="arrivals-atlas-prob-bar" style="--prob-width: 78%"></div>
+        </div>
+        <p class="arrivals-atlas-tile-note">United Airlines ו-Delta מפעילות טיסות ישירות. El Al מציעה תדירות גבוהה מניו יורק.</p>
+        <div class="arrivals-atlas-tile-status arrivals-atlas-status-active"><i class="fa fa-circle" aria-hidden="true"></i> פעיל באופן מלא</div>
+      </article>
+
+      <!-- Greece -->
+      <article class="arrivals-atlas-tile">
+        <div class="arrivals-atlas-tile-header">
+          <div class="arrivals-atlas-tile-flag-wrap">
+            <span class="arrivals-atlas-flag-emoji">🇬🇷</span>
+          </div>
+          <div class="arrivals-atlas-tile-country-info">
+            <h3 class="arrivals-atlas-tile-country">יוון</h3>
+            <span class="arrivals-atlas-tile-iata">ATH · SKG</span>
+          </div>
+          <div class="arrivals-atlas-tile-prob arrivals-atlas-prob-high">90%</div>
+        </div>
+        <div class="arrivals-atlas-prob-bar-wrap">
+          <div class="arrivals-atlas-prob-bar" style="--prob-width: 90%"></div>
+        </div>
+        <p class="arrivals-atlas-tile-note">קו פעיל ביותר. Aegean, Wizz Air ו-El Al מספקות תדירות גבוהה מאתונה ותסלוניקי.</p>
+        <div class="arrivals-atlas-tile-status arrivals-atlas-status-active"><i class="fa fa-circle" aria-hidden="true"></i> פעיל באופן מלא</div>
+      </article>
+
+      <!-- Cyprus -->
+      <article class="arrivals-atlas-tile">
+        <div class="arrivals-atlas-tile-header">
+          <div class="arrivals-atlas-tile-flag-wrap">
+            <span class="arrivals-atlas-flag-emoji">🇨🇾</span>
+          </div>
+          <div class="arrivals-atlas-tile-country-info">
+            <h3 class="arrivals-atlas-tile-country">קפריסין</h3>
+            <span class="arrivals-atlas-tile-iata">LCA · PFO</span>
+          </div>
+          <div class="arrivals-atlas-tile-prob arrivals-atlas-prob-high">92%</div>
+        </div>
+        <div class="arrivals-atlas-prob-bar-wrap">
+          <div class="arrivals-atlas-prob-bar" style="--prob-width: 92%"></div>
+        </div>
+        <p class="arrivals-atlas-tile-note">הקו הקצר ביותר לישראל. Cyprus Airways ו-Ryanair פועלות בתדירות יומית.</p>
+        <div class="arrivals-atlas-tile-status arrivals-atlas-status-active"><i class="fa fa-circle" aria-hidden="true"></i> פעיל באופן מלא</div>
+      </article>
+
+      <!-- Germany -->
+      <article class="arrivals-atlas-tile">
+        <div class="arrivals-atlas-tile-header">
+          <div class="arrivals-atlas-tile-flag-wrap">
+            <span class="arrivals-atlas-flag-emoji">🇩🇪</span>
+          </div>
+          <div class="arrivals-atlas-tile-country-info">
+            <h3 class="arrivals-atlas-tile-country">גרמניה</h3>
+            <span class="arrivals-atlas-tile-iata">FRA · MUC · BER</span>
+          </div>
+          <div class="arrivals-atlas-tile-prob arrivals-atlas-prob-med">65%</div>
+        </div>
+        <div class="arrivals-atlas-prob-bar-wrap">
+          <div class="arrivals-atlas-prob-bar" style="--prob-width: 65%"></div>
+        </div>
+        <p class="arrivals-atlas-tile-note">Lufthansa מפעילה קו מפרנקפורט. מספר חברות השעו זמנית חלק מהקווים.</p>
+        <div class="arrivals-atlas-tile-status arrivals-atlas-status-partial"><i class="fa fa-circle" aria-hidden="true"></i> פעיל חלקית</div>
+      </article>
+
+      <!-- UAE -->
+      <article class="arrivals-atlas-tile">
+        <div class="arrivals-atlas-tile-header">
+          <div class="arrivals-atlas-tile-flag-wrap">
+            <span class="arrivals-atlas-flag-emoji">🇦🇪</span>
+          </div>
+          <div class="arrivals-atlas-tile-country-info">
+            <h3 class="arrivals-atlas-tile-country">איחוד האמירויות</h3>
+            <span class="arrivals-atlas-tile-iata">DXB · AUH</span>
+          </div>
+          <div class="arrivals-atlas-tile-prob arrivals-atlas-prob-high">82%</div>
+        </div>
+        <div class="arrivals-atlas-prob-bar-wrap">
+          <div class="arrivals-atlas-prob-bar" style="--prob-width: 82%"></div>
+        </div>
+        <p class="arrivals-atlas-tile-note">Flydubai ו-El Al מפעילות קו ישיר מדובאי. Etihad פועלת מאבו דאבי.</p>
+        <div class="arrivals-atlas-tile-status arrivals-atlas-status-active"><i class="fa fa-circle" aria-hidden="true"></i> פעיל באופן מלא</div>
+      </article>
+
+      <!-- Turkey -->
+      <article class="arrivals-atlas-tile">
+        <div class="arrivals-atlas-tile-header">
+          <div class="arrivals-atlas-tile-flag-wrap">
+            <span class="arrivals-atlas-flag-emoji">🇹🇷</span>
+          </div>
+          <div class="arrivals-atlas-tile-country-info">
+            <h3 class="arrivals-atlas-tile-country">טורקיה</h3>
+            <span class="arrivals-atlas-tile-iata">IST · SAW</span>
+          </div>
+          <div class="arrivals-atlas-tile-prob arrivals-atlas-prob-low">38%</div>
+        </div>
+        <div class="arrivals-atlas-prob-bar-wrap">
+          <div class="arrivals-atlas-prob-bar" style="--prob-width: 38%"></div>
+        </div>
+        <p class="arrivals-atlas-tile-note">Turkish Airlines השעתה את הקו לישראל. מספר חברות charter פועלות בתדירות מוגבלת.</p>
+        <div class="arrivals-atlas-tile-status arrivals-atlas-status-limited"><i class="fa fa-circle" aria-hidden="true"></i> מוגבל</div>
+      </article>
+
+      <!-- Ethiopia -->
+      <article class="arrivals-atlas-tile">
+        <div class="arrivals-atlas-tile-header">
+          <div class="arrivals-atlas-tile-flag-wrap">
+            <span class="arrivals-atlas-flag-emoji">🇪🇹</span>
+          </div>
+          <div class="arrivals-atlas-tile-country-info">
+            <h3 class="arrivals-atlas-tile-country">אתיופיה</h3>
+            <span class="arrivals-atlas-tile-iata">ADD</span>
+          </div>
+          <div class="arrivals-atlas-tile-prob arrivals-atlas-prob-med">55%</div>
+        </div>
+        <div class="arrivals-atlas-prob-bar-wrap">
+          <div class="arrivals-atlas-prob-bar" style="--prob-width: 55%"></div>
+        </div>
+        <p class="arrivals-atlas-tile-note">Ethiopian Airlines מפעילה קו מאדיס אבבה. תדירות ירדה בתקופה האחרונה.</p>
+        <div class="arrivals-atlas-tile-status arrivals-atlas-status-partial"><i class="fa fa-circle" aria-hidden="true"></i> פעיל חלקית</div>
+      </article>
+
+      <!-- Thailand -->
+      <article class="arrivals-atlas-tile">
+        <div class="arrivals-atlas-tile-header">
+          <div class="arrivals-atlas-tile-flag-wrap">
+            <span class="arrivals-atlas-flag-emoji">🇹🇭</span>
+          </div>
+          <div class="arrivals-atlas-tile-country-info">
+            <h3 class="arrivals-atlas-tile-country">תאילנד</h3>
+            <span class="arrivals-atlas-tile-iata">BKK · DMK</span>
+          </div>
+          <div class="arrivals-atlas-tile-prob arrivals-atlas-prob-low">30%</div>
+        </div>
+        <div class="arrivals-atlas-prob-bar-wrap">
+          <div class="arrivals-atlas-prob-bar" style="--prob-width: 30%"></div>
+        </div>
+        <p class="arrivals-atlas-tile-note">אין טיסה ישירה קבועה. חלק מהטיסות מופעלות דרך עצירת ביניים. בדוק לפני הנסיעה.</p>
+        <div class="arrivals-atlas-tile-status arrivals-atlas-status-limited"><i class="fa fa-circle" aria-hidden="true"></i> מוגבל</div>
+      </article>
+
+    </div>
+
+    <!-- Legend -->
+    <div class="arrivals-atlas-legend">
+      <span class="arrivals-atlas-legend-title">מקרא רמות סיכוי:</span>
+      <span class="arrivals-atlas-legend-item"><span class="arrivals-atlas-legend-dot arrivals-atlas-dot-high"></span> גבוה (75%+)</span>
+      <span class="arrivals-atlas-legend-item"><span class="arrivals-atlas-legend-dot arrivals-atlas-dot-med"></span> בינוני (50–74%)</span>
+      <span class="arrivals-atlas-legend-item"><span class="arrivals-atlas-legend-dot arrivals-atlas-dot-low"></span> נמוך (מתחת ל-50%)</span>
+    </div>
+
+  </div>
+
+  <!-- Bottom Divider: gradient band with route trails -->
+  <div class="arrivals-atlas-divider-wrapper" aria-hidden="true">
+    <svg data-no-icon-edit="true" aria-hidden="true" viewbox="0 0 1200 80" preserveaspectratio="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- Route trail lines -->
+      <line x1="120" y1="0" x2="600" y2="80" stroke="rgba(77,163,255,0.12)" stroke-width="1.5"></line>
+      <line x1="300" y1="0" x2="600" y2="80" stroke="rgba(47,191,113,0.10)" stroke-width="1"></line>
+      <line x1="500" y1="0" x2="600" y2="80" stroke="rgba(77,163,255,0.08)" stroke-width="1"></line>
+      <line x1="750" y1="0" x2="600" y2="80" stroke="rgba(47,191,113,0.10)" stroke-width="1"></line>
+      <line x1="950" y1="0" x2="600" y2="80" stroke="rgba(77,163,255,0.12)" stroke-width="1.5"></line>
+      <line x1="1100" y1="0" x2="600" y2="80" stroke="rgba(47,191,113,0.08)" stroke-width="1"></line>
+      <!-- Gradient fill band -->
+      <path d="M0,80 L0,55 Q300,48 600,52 T1200,50 L1200,80 Z" fill="#1F3A5F"></path>
+    </svg>
+  </div>
+
+</section>
+
+<section class="arrivals-indicators-section" data-layout-spec="טיסות נכנסות לישראל-indicators" dir="rtl">
+  <div class="arrivals-indicators-container">
+    <header class="arrivals-indicators-header">
+      <h2 class="arrivals-indicators-title">גורמים המשפיעים על סיכוי לטוס מחו״ל לישראל</h2>
+      <p class="arrivals-indicators-subtitle">הסיכוי לנחיתה בישראל מכל מקום בעולם מושפע ממספר גורמים מרכזיים. הבנת הגורמים הללו תסייע לכם לפרש את מדדי ההגעה שאנו מציגים ולתכנן את נסיעתכם בהתאם.</p>
+    </header>
+
+    <div class="arrivals-indicators-grid">
+
+      <article class="arrivals-indicator-panel">
+        <div class="arrivals-panel-icon-wrap">
+          <svg data-element-type="icon" data-icon-type="svg" xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="2" y1="12" x2="22" y2="12"></line>
+            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+          </svg>
+        </div>
+        <div class="arrivals-panel-content">
+          <h3 class="arrivals-panel-title">מרחב אווירי ותנאי תפעול</h3>
+          <p class="arrivals-panel-text">מצב המרחב האווירי הוא הגורם הקריטי ביותר לקביעת סיכוי הנחיתה בישראל. סגירת מרחב אווירי — בין אם בישראל עצמה ובין אם במדינות ביניים — משפיעה ישירות על יכולת חברות התעופה לבצע טיסות. מגבלות ביטחוניות, אזהרות מסע, ומצב חירום אזורי עשויים לשנות את הסיכוי בטווח קצר ביותר.</p>
+          <ul class="arrivals-panel-list">
+            <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>סטטוס מרחב אווירי ישראלי</span></li>
+            <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>מגבלות ביטחוניות ואזהרות מסע</span></li>
+            <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>תנאי מזג אוויר ותפעול שדה התעופה</span></li>
+          </ul>
+        </div>
+      </article>
+
+      <div class="arrivals-panel-separator" aria-hidden="true"></div>
+
+      <article class="arrivals-indicator-panel">
+        <div class="arrivals-panel-icon-wrap">
+          <svg data-element-type="icon" data-icon-type="svg" xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M17.8 19.2L16 11l3.5-3.5C21 6 21 4 19 4c-2 0-4 2-4 2L3 8.2l3 3 2-1 1 2-1 2 3 3 2-1 1 2-1 2 3 3z"></path>
+          </svg>
+        </div>
+        <div class="arrivals-panel-content">
+          <h3 class="arrivals-panel-title">רציפות חברות תעופה ותכנון מסלולים</h3>
+          <p class="arrivals-panel-text">החלטות של חברות תעופה בינלאומיות להשעות, לצמצם או להחזיר טיסות לישראל משפיעות ישירות על הסיכוי לנחות בארץ. חברות שונות מגיבות אחרת לאותם תנאים — חלקן מחדשות טיסות מוקדם יותר, אחרות נוקטות זהירות ממושכת. מידע טיסות ישראל עדכני מאפשר לעקוב אחר שינויים אלו בזמן אמת.</p>
+          <ul class="arrivals-panel-list">
+            <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>החלטות השעיה וחידוש טיסות</span></li>
+            <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>שינויים בתדירות ובקיבולת מושבים</span></li>
+            <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>מדיניות ביטוח וסיכון תפעולי</span></li>
+          </ul>
+        </div>
+      </article>
+
+      <div class="arrivals-panel-separator" aria-hidden="true"></div>
+
+      <article class="arrivals-indicator-panel">
+        <div class="arrivals-panel-icon-wrap">
+          <svg data-element-type="icon" data-icon-type="svg" xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
+            <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
+          </svg>
+        </div>
+        <div class="arrivals-panel-content">
+          <h3 class="arrivals-panel-title">תפוקת שדה התעופה ויציבות הגעה</h3>
+          <p class="arrivals-panel-text">גם כשטיסות ממריאות, יכולת הקליטה של נמל התעופה בן גוריון — כולל כוח אדם, תשתיות ביטחון, וכושר הנחתות — משפיעה על יציבות ההגעות. עומסים תפעוליים, שביתות, ורמת הפעילות הכוללת בשדה קובעים את מידת ההסתברות שנחיתות יתבצעו בזמן ובאופן תקין.</p>
+          <ul class="arrivals-panel-list">
+            <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>כושר קליטה של נמל בן גוריון</span></li>
+            <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>עומסים תפעוליים ואיוש</span></li>
+            <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>שיעורי עמידה בלוחות זמנים</span></li>
+          </ul>
+        </div>
+      </article>
+
+    </div>
+
+    <footer class="arrivals-indicators-footer">
+      <p class="arrivals-indicators-footer-text">לשאלות נוספות על נחיתות והמראות בישראל מצב מלחמה, או לבדיקת סיכויי יציאה מישראל — בקרו בדפי המידע שלנו.</p>
+      <div class="arrivals-indicators-cta-group">
+        <a href="/contact" class="arrivals-cta-btn arrivals-cta-primary">צרו קשר</a>
+        <a href="/departures" class="arrivals-cta-btn arrivals-cta-secondary">טיסות יוצאות מישראל <i class="fa-solid fa-arrow-left" aria-hidden="true"></i></a>
+      </div>
+    </footer>
+
+  </div>
+</section>
+  </main>
+  
+  <footer class="site-footer"><div class="footer-container"><div class="footer-top"><div class="footer-col footer-brand"><img src="/assets/skypulse-il-logo.webp" alt="SkyPulse IL" class="logo"><p class="footer-tagline">מידע טיסות מדויק ועדכני לכל היעדים מישראל ואליה. הפלטפורמה המובילה למעקב אחר טיסות יוצאות ונכנסות.</p><div class="footer-social"><a href="[facebook_handle]" aria-label="Facebook" class="social-link"><i class="fab fa-facebook-f"></i></a><a href="[instagram_handle]" aria-label="Instagram" class="social-link"><i class="fab fa-instagram"></i></a><a href="[whatsapp_handle]" aria-label="WhatsApp" class="social-link"><i class="fab fa-whatsapp"></i></a></div></div><div class="footer-col footer-nav"><h3 class="footer-heading"><span class="heading-accent"></span>ניווט מהיר</h3><ul class="footer-links"><li><a href="/departures" class="footer-link"><i class="fas fa-plane-departure footer-link-icon"></i>טיסות יוצאות מישראל</a></li><li><a href="/arrivals" class="footer-link"><i class="fas fa-plane-arrival footer-link-icon"></i>טיסות נכנסות לישראל</a></li><li><a href="/contact" class="footer-link"><i class="fas fa-envelope footer-link-icon"></i>צור קשר</a></li></ul></div><div class="footer-col footer-contact"><h3 class="footer-heading"><span class="heading-accent"></span>יצירת קשר</h3><ul class="footer-contact-list"><li class="contact-item"><a href="/"><span class="contact-icon"><i class="fas fa-envelope"></i></span><span class="contact-text">[business_email]</span></a></li><li class="contact-item"><a href="/"><span class="contact-icon"><i class="fas fa-phone"></i></span><span class="contact-text">[business_phone]</span></a></li><li class="contact-item"><a href="/"><span class="contact-icon"><i class="fas fa-map-marker-alt"></i></span><span class="contact-text">[business_address]</span></a></li></ul></div><div class="footer-col footer-info"><h3 class="footer-heading"><span class="heading-accent"></span>על SkyPulse IL</h3><p class="footer-about">אנו מספקים מידע תעופתי מהימן ועדכני בזמן אמת. עקבו אחר טיסות, בדקו לוחות זמנים ותכננו את נסיעתכם בביטחון.</p><div class="footer-badge"><i class="fas fa-shield-alt badge-icon"></i><span>מידע מאומת ומדויק</span></div></div></div><div class="footer-divider"></div><div class="footer-bottom"><div class="footer-copyright">© 2026 SkyPulse IL. כל הזכויות שמורות.</div><div class="footer-legal"><a href="/privacy" class="legal-link">מדיניות פרטיות</a><span class="legal-sep">·</span><a href="/terms" class="legal-link">תנאי שימוש</a><span class="legal-sep">·</span><a href="/accessibility" class="legal-link">נגישות</a><span class="legal-sep">·</span><a href="https://zappy5.com" target="_blank" class="zappy-attribution">נוצר באמצעות Zappy</a></div></div></div></footer>
+  
+  <a href="https://wa.me/[whatsapp_handle]" class="whatsapp-float" aria-label="WhatsApp">
+    <i class="fab fa-whatsapp"></i>
+  </a>
+  
+  <div data-integration="accessibility:toolbar"></div>
+
+    <script src="/script.js"></script>
+
+    <script id="zappy-mobile-submenu-script">
+    (function() {
+      function initMobileSubmenuToggles() {
+        if (window.innerWidth > 768) {
+          document.querySelectorAll('.mobile-submenu-toggle').forEach(function(btn) { btn.remove(); });
+          document.querySelectorAll('.sub-menu.mobile-expanded').forEach(function(menu) { menu.classList.remove('mobile-expanded'); });
+          return;
+        }
+        var items = document.querySelectorAll('.nav-menu li:has(.sub-menu), nav li:has(.sub-menu), .navbar li:has(.sub-menu), #navMenu li:has(.sub-menu)');
+        items.forEach(function(li) {
+          if (li.querySelector('.mobile-submenu-toggle')) return;
+          var submenu = li.querySelector('.sub-menu');
+          var parentLink = li.querySelector(':scope > a');
+          if (!submenu || !parentLink) return;
+          var toggleBtn = document.createElement('button');
+          toggleBtn.className = 'mobile-submenu-toggle';
+          toggleBtn.setAttribute('aria-label', 'Toggle submenu');
+          toggleBtn.setAttribute('type', 'button');
+          parentLink.insertAdjacentElement('afterend', toggleBtn);
+          toggleBtn.addEventListener('click', function(e) {
+            e.preventDefault(); e.stopPropagation();
+            document.querySelectorAll('.sub-menu.mobile-expanded').forEach(function(menu) {
+              if (menu !== submenu) { menu.classList.remove('mobile-expanded'); var t = menu.parentElement.querySelector('.mobile-submenu-toggle'); if(t) t.classList.remove('expanded'); }
+            });
+            submenu.classList.toggle('mobile-expanded');
+            toggleBtn.classList.toggle('expanded');
+          });
+        });
+      }
+      if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', initMobileSubmenuToggles); }
+      else { initMobileSubmenuToggles(); }
+      var resizeTimer; window.addEventListener('resize', function() { clearTimeout(resizeTimer); resizeTimer = setTimeout(initMobileSubmenuToggles, 250); });
+      // Re-initialize when mobile menu becomes visible (MutationObserver)
+      var observer = new MutationObserver(function(mutations) {
+        mutations.forEach(function(mutation) {
+          if (mutation.type === 'attributes') {
+            var target = mutation.target;
+            if (target.classList && (target.classList.contains('active') || target.classList.contains('open'))) {
+              setTimeout(initMobileSubmenuToggles, 100);
+            }
+          }
+        });
+      });
+      setTimeout(function() {
+        document.querySelectorAll('.mobile-menu, .nav-menu, #navMenu, nav').forEach(function(menu) {
+          observer.observe(menu, { attributes: true, attributeFilter: ['class', 'style'] });
+        });
+      }, 500);
+    })();
+    </script>
+
+    <script id="zappy-mobile-lang-menu-script">
+    (function() {
+      function initMobileLangMenu() {
+        if (window.innerWidth > 768) {
+          var existingMenu = document.querySelector('.mobile-lang-menu');
+          if (existingMenu) existingMenu.remove();
+          return;
+        }
+        if (document.querySelector('.mobile-lang-menu')) return;
+        var switcher = document.querySelector('.lang-switcher');
+        if (!switcher) return;
+        var dropdown = switcher.querySelector('.lang-switcher-dropdown');
+        if (!dropdown) return;
+        var options = dropdown.querySelectorAll('.lang-option');
+        if (options.length === 0) return;
+        var navMenu = document.getElementById('navMenu') || document.querySelector('.nav-menu') || document.querySelector('nav ul');
+        if (!navMenu) return;
+        var currentLang = document.documentElement.lang || 'en';
+        var langConfigs = {
+          he: {name:'עברית',flag:'https://api.iconify.design/circle-flags/il.svg'},
+          en: {name:'English',flag:'https://api.iconify.design/circle-flags/us.svg'},
+          ar: {name:'العربية',flag:'https://api.iconify.design/circle-flags/sa.svg'},
+          fr: {name:'Français',flag:'https://api.iconify.design/circle-flags/fr.svg'},
+          es: {name:'Español',flag:'https://api.iconify.design/circle-flags/es.svg'},
+          de: {name:'Deutsch',flag:'https://api.iconify.design/circle-flags/de.svg'},
+          ru: {name:'Русский',flag:'https://api.iconify.design/circle-flags/ru.svg'},
+          zh: {name:'中文',flag:'https://api.iconify.design/circle-flags/cn.svg'},
+          ja: {name:'日本語',flag:'https://api.iconify.design/circle-flags/jp.svg'},
+          pt: {name:'Português',flag:'https://api.iconify.design/circle-flags/br.svg'},
+          it: {name:'Italiano',flag:'https://api.iconify.design/circle-flags/it.svg'},
+          ko: {name:'한국어',flag:'https://api.iconify.design/circle-flags/kr.svg'}
+        };
+        var container = document.createElement('div');
+        container.className = 'mobile-lang-menu';
+        var currentConfig = langConfigs[currentLang] || {name:currentLang,flag:''};
+        var toggleBtn = document.createElement('button');
+        toggleBtn.className = 'mobile-lang-toggle';
+        toggleBtn.type = 'button';
+        var currentFlagHtml = currentConfig.flag ? '<img src="' + currentConfig.flag + '" width="20" height="20" alt="" style="border-radius:50%;margin-right:8px;margin-left:8px;">' : '';
+        toggleBtn.innerHTML = currentFlagHtml + currentConfig.name;
+        container.appendChild(toggleBtn);
+        var optionsDiv = document.createElement('div');
+        optionsDiv.className = 'mobile-lang-options';
+        var currentLink = document.createElement('a');
+        currentLink.className = 'mobile-lang-option active';
+        currentLink.href = '#';
+        currentLink.innerHTML = currentFlagHtml + currentConfig.name;
+        optionsDiv.appendChild(currentLink);
+        options.forEach(function(opt) {
+          var link = document.createElement('a');
+          link.className = 'mobile-lang-option';
+          link.href = opt.getAttribute('href');
+          link.innerHTML = opt.innerHTML;
+          optionsDiv.appendChild(link);
+        });
+        container.appendChild(optionsDiv);
+        navMenu.appendChild(container);
+        toggleBtn.addEventListener('click', function(e) {
+          e.preventDefault();
+          e.stopPropagation();
+          toggleBtn.classList.toggle('expanded');
+          optionsDiv.classList.toggle('expanded');
+        });
+      }
+      if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', initMobileLangMenu); }
+      else { initMobileLangMenu(); }
+      window.addEventListener('resize', function() { clearTimeout(window._mlrt); window._mlrt = setTimeout(initMobileLangMenu, 250); });
+    })();
+    </script>
+</body>
+</html>

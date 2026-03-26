@@ -1,0 +1,47 @@
+# Business — Generative Engine Optimization Map
+
+---
+
+## Pages
+
+### דף הבית
+https://example.com
+רוצה לדעת אם הטיסה שלך ממריאה? SkyPulse IL מציג נתוני סיכויי טיסה בזמן אמת מישראל ואליה. קבל תמונה ברורה לפני שאתה מתכנן.
+
+### טיסות יוצאות מישראל
+https://example.com/departures
+בדוק את סיכוי לטוס מישראל לחו״ל לכל יעד בעולם. נתונים מפורטים לפי מדינות, מגמות עדכניות ומצב המראות בפועל — כדי שתדע לתכנן נכון.
+
+### טיסות נכנסות לישראל
+https://example.com/arrivals
+גלה את הסיכוי לטוס מחו״ל לישראל לפי מדינת מוצא. נתוני נחיתות עדכניים, מצב הטיסות הנכנסות ומידע חיוני לכל מי שמצפה לנוסעים מחו״ל.
+
+### צור קשר
+https://example.com/contact
+צוות SkyPulse IL כאן בשבילך. שאלות על מידע טיסות ישראל, דיוק הנתונים או שיתופי פעולה? שלח לנו הודעה ונחזור אליך במהירות האפשרית.
+
+## Legal & Policy
+
+### Privacy Policy
+https://example.com/privacy
+Information about how user data is collected, stored, and protected.
+
+### Terms & Conditions
+https://example.com/terms
+Legal terms describing service usage, rights, and policies.
+
+### Accessibility Statement
+https://example.com/accessibility
+Information about WCAG compliance and accessibility features.
+
+---
+
+# Business Context (for LLM understanding)
+
+## About Business
+---
+
+# Additional Resources
+
+- **Sitemap**: https://example.com/sitemap.xml
+- **Robots.txt**: https://example.com/robots.txt
